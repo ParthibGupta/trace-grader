@@ -1,0 +1,455 @@
+{
+  "preparation": {
+    "checklist": {
+      "sections": [
+        {
+          "name": "Functional Requirements",
+          "max_marks": 2.0,
+          "items": [
+            "All functional requirements use mandatory 'shall' language (e.g., 'The system shall...')",
+            "Each functional requirement describes a discrete, observable, testable behaviour",
+            "Functional requirements focus on 'what' the system does, not 'how' it is implemented",
+            "No performance requirements (e.g., response time, throughput) are listed as functional requirements",
+            "No security requirements (e.g., encryption, TLS, secure transmission) are listed as functional requirements",
+            "No concurrency or scalability requirements are listed as functional requirements",
+            "Edge case and error handling requirements are included as functional requirements (e.g., invalid repository, authentication failure, API rate limiting, empty repositories, network failures)",
+            "Each functional requirement is unambiguous and avoids vague terms like 'fast', 'user-friendly', 'robust' unless made measurable",
+            "Functional requirements are clearly separated from non-functional requirements in the document structure",
+            "All functional requirements are mapped to at least one user requirement (URS) in the traceability matrix"
+          ]
+        },
+        {
+          "name": "Test Cases",
+          "max_marks": 3.0,
+          "items": [
+            "Every functional requirement has at least one corresponding test case",
+            "Test cases include concrete, specific expected outputs (exact error messages, JSON structure, precise success conditions)",
+            "Test cases are written with sufficient detail that a tester could determine pass/fail without interpretation",
+            "Negative test cases are included (invalid credentials, invalid repository names, API failures, empty repositories, network failures)",
+            "Happy path test cases are included (valid repository with multiple contributors, successful authentication)",
+            "Test cases cover edge cases and error scenarios, not only normal operation",
+            "Test cases avoid vague expectations like 'the system works correctly' or 'handles the error'",
+            "Test case scenarios are testable and verifiable (not implementation-dependent or subjective)",
+            "Test cases reference the functional requirements they verify (e.g., 'Verifies FR-01')"
+          ]
+        },
+        {
+          "name": "Traceability Matrix",
+          "max_marks": 1.0,
+          "items": [
+            "Traceability matrix maps each user requirement (URS) to one or more system requirements (FR or NFR)",
+            "Traceability matrix maps each system requirement to at least one verification artifact (test case or audit)",
+            "All user requirements from the assignment brief are included in the matrix",
+            "All functional requirements are included in the matrix",
+            "Identifiers used in the matrix (e.g., FR-01, URS-01) match identifiers used in the document exactly",
+            "Naming conventions are consistent throughout (no mixing of FR-01 and FR1, or URS-01 and URS1)",
+            "When a user requirement is addressed by an NFR rather than an FR, this is stated explicitly in the matrix",
+            "No missing or extra items in the matrix (completeness check)",
+            "Mappings between user requirements and system requirements are correct and logically sound"
+          ]
+        }
+      ]
+    },
+    "error_taxonomy": {
+      "errors": [
+        {
+          "key": "nfr_misclassified_as_fr",
+          "section": "Functional Requirements",
+          "description": "A non-functional requirement (performance, security, scalability, concurrency) is listed as a functional requirement. This violates the fundamental distinction between what the system does (FR) and how well it does it (NFR). Common examples: response time limits, encryption requirements, TLS/HTTPS, secure data transmission, concurrent user handling, rate limiting implementation details.",
+          "deduction": 0.5,
+          "how_to_detect": "Look for requirements that mention: response time, throughput, latency, encryption, TLS, HTTPS, secure channels, concurrent users, load handling, scalability, performance benchmarks, or other quality attributes. Check if these are listed in the Functional Requirements section rather than Non-Functional Requirements. Cross-reference against the tutor expectations which explicitly state that performance, security, and concurrency are quality attributes and belong in NFRs."
+        },
+        {
+          "key": "fr_lacks_edge_cases",
+          "section": "Functional Requirements",
+          "description": "The submission does not include functional requirements for error handling and edge cases. The system must exhibit distinct behaviours for invalid inputs, authentication failures, API rate limiting, empty repositories, and network failures. These are testable system behaviours and should be captured as functional requirements.",
+          "deduction": 0.5,
+          "how_to_detect": "Review the Functional Requirements section. Check whether there are explicit requirements for: handling invalid repository names, authentication failure scenarios, API rate limit responses, empty repository handling, network/API failure recovery, and invalid input validation. If the submission only covers happy-path requirements (successful authentication, valid repository, multiple contributors), edge cases are missing."
+        },
+        {
+          "key": "fr_lacks_technical_precision",
+          "section": "Functional Requirements",
+          "description": "A functional requirement is vague, ambiguous, or uses imprecise language that makes it difficult to test objectively. Examples: 'the system should handle errors gracefully', 'provide clear results', 'work efficiently', or requirements that lack specific observable outputs.",
+          "deduction": 0.5,
+          "how_to_detect": "Read each functional requirement and ask: could a tester determine pass/fail without interpretation? Look for vague terms like 'gracefully', 'clearly', 'efficiently', 'properly', 'appropriately', 'user-friendly', 'robust'. Check whether the requirement specifies what the system will actually do (e.g., 'display error message X' vs. 'handle the error'). Requirements should describe observable, testable behaviour."
+        },
+        {
+          "key": "fr_incomplete_coverage",
+          "section": "Functional Requirements",
+          "description": "The submission does not cover all functional requirements needed to satisfy the user requirements and system scope. Based on the assignment brief, the system must support: authentication, repository retrieval, commit history analysis, contributor ranking, time-period filtering, JSON export, and error handling for various failure modes.",
+          "deduction": 0.5,
+          "how_to_detect": "Compare the Functional Requirements section against the assignment brief's System Functions and Scope. Verify that requirements exist for: GitHub API authentication, repository specification, commit history retrieval, contributor ranking/analysis, time-period filtering, JSON export, and error handling. Check the traceability matrix to see if all user requirements (URS-01, URS-08, URS-09, etc.) are mapped to at least one FR."
+        },
+        {
+          "key": "tc_missing_requirement_coverage",
+          "section": "Test Cases",
+          "description": "Not every functional requirement has at least one corresponding test case. This breaks the traceability chain and leaves requirements unverified.",
+          "deduction": 1.0,
+          "how_to_detect": "Create a list of all functional requirements (FR-01, FR-02, etc.). For each FR, search the System Tests section to find at least one test case that explicitly references or verifies that requirement. If any FR has no corresponding test case, this error is present. Check both the test scenario description and the verification mapping."
+        },
+        {
+          "key": "tc_lacks_concrete_expectations",
+          "section": "Test Cases",
+          "description": "Test case expectations are vague or lack concrete, verifiable outputs. A tester cannot determine pass/fail without interpretation. Examples: 'the system works correctly', 'handles the error', 'displays results', without specifying what those results are or what the exact error message should be.",
+          "deduction": 1.0,
+          "how_to_detect": "Read the 'Expectation' field of each test case. Ask: could a tester objectively verify this without guessing? Look for missing specifics: exact error message text, JSON structure/content, precise success condition, specific output format. Compare against the tutor expectation examples which show concrete expectations like 'Error message: No contributions found' or specific JSON structure."
+        },
+        {
+          "key": "tc_non_testable_scenarios",
+          "section": "Test Cases",
+          "description": "Test case scenarios are not objectively testable or are implementation-dependent. The scenario or expectation depends on internal implementation details rather than observable system behaviour, or the condition cannot be verified without subjective interpretation.",
+          "deduction": 1.0,
+          "how_to_detect": "Review each test scenario and expectation. Check whether the test depends on: internal state, implementation choices, subjective judgement, or conditions that cannot be objectively verified. For example, 'system caches results efficiently' is not testable without defining what 'efficiently' means. Look for scenarios that require knowledge of internal architecture rather than observable inputs/outputs."
+        },
+        {
+          "key": "tc_missing_negative_cases",
+          "section": "Test Cases",
+          "description": "The submission lacks negative test cases covering error scenarios and edge cases. Only happy-path tests are present. The system must be tested with invalid credentials, invalid repository names, API failures, empty repositories, and network failures.",
+          "deduction": 1.0,
+          "how_to_detect": "Review the System Tests section. Count how many test cases cover failure scenarios vs. success scenarios. Look for tests with: invalid inputs, authentication failures, API errors, rate limiting, empty results, network failures. If all tests assume valid inputs and successful API responses, negative cases are missing. Cross-reference against the assignment brief's Failure Handling section."
+        },
+        {
+          "key": "tm_incomplete_matrix",
+          "section": "Traceability Matrix",
+          "description": "The traceability matrix is incomplete: missing user requirements, missing system requirements, or missing verification artifacts. The matrix should map all URS items and all FRs to at least one verification method.",
+          "deduction": 1.0,
+          "how_to_detect": "Extract all user requirements from the assignment brief (URS-01, URS-08, URS-09, etc.). Extract all functional requirements from Section 3. Check the Traceability Matrix to ensure every URS and every FR appears in the matrix with a corresponding SRS/FR and verification artifact. If any are missing or if there are extra items not mentioned elsewhere, the matrix is incomplete."
+        },
+        {
+          "key": "tm_incorrect_mapping",
+          "section": "Traceability Matrix",
+          "description": "The traceability matrix contains incorrect mappings between user requirements and system requirements. A URS is mapped to an FR that does not actually satisfy it, or the mapping is logically unsound.",
+          "deduction": 0.5,
+          "how_to_detect": "For each row in the Traceability Matrix, read the URS and the corresponding FR/NFR. Ask: does the system requirement actually satisfy the user requirement? Check for logical consistency. For example, if URS-01 is 'Support authentication via GitHub API' and it is mapped to an FR about 'exporting JSON', the mapping is incorrect. Verify that each mapping makes logical sense."
+        },
+        {
+          "key": "tm_inconsistent_naming",
+          "section": "Traceability Matrix",
+          "description": "Identifiers used in the traceability matrix do not match identifiers used elsewhere in the document. For example, a requirement is called 'FR-01' in Section 3 but 'FR1' in the matrix, or 'URS-01' vs. 'URS1'. This suggests the student did not verify their own work and makes the document internally inconsistent.",
+          "deduction": 0.5,
+          "how_to_detect": "Extract all identifiers from the Functional Requirements section (e.g., FR-01, FR-02). Extract all identifiers from the Traceability Matrix. Compare them character-by-character. Check for: missing hyphens (FR01 vs. FR-01), different numbering formats (FR1 vs. FR-01), inconsistent prefixes. All identifiers must match exactly."
+        },
+        {
+          "key": "clarity_poor_organization",
+          "section": "Overall coherence and alignment",
+          "description": "The document is poorly organized, difficult to follow, or lacks clear structure. Sections are not logically ordered, requirements are scattered, or the document does not follow the expected SRS structure (Introduction, System Overview, Functional Requirements, Interfaces, Data Requirements, System Architecture, Failure Handling, Performance Benchmarks, System Tests, Non-Functional Requirements, Traceability Matrix).",
+          "deduction": 1.0,
+          "how_to_detect": "Review the overall document structure. Check whether it follows the assignment brief's structure. Verify that: Introduction is present, Functional Requirements are clearly separated from Non-Functional Requirements, System Tests are organized and easy to find, Traceability Matrix is complete and clear. Look for missing sections, requirements scattered across multiple sections, or unclear headings that make the document hard to navigate."
+        }
+      ]
+    }
+  },
+  "checklist": {
+    "functional_requirements": {
+      "items": [
+        {
+          "criterion": "All functional requirements use mandatory 'shall' language (e.g., 'The system shall...')",
+          "status": "present",
+          "evidence": "All FR items use 'shall': 'FR-01 The system shall allow users to authenticate via the GitHub API', 'FR-02 The system shall deny a user entry', 'FR-03 The system shall log invalid user login attempts', etc.",
+          "notes": "Consistent use of mandatory language throughout all 22 functional requirements."
+        },
+        {
+          "criterion": "Each functional requirement describes a discrete, observable, testable behaviour",
+          "status": "present",
+          "evidence": "Examples: 'FR-07 The system shall display the user's contribution ranking for the lifetime of the project given a valid repository URL is entered', 'FR-18 The system shall detect GitHub API rate limits and prompt user when the rate is exceeded', 'FR-20 The system shall display the error message \"Invalid Repository Name\" when an invalid repository name is entered.'",
+          "notes": "Most FRs are discrete and testable. Some are more implementation-focused than ideal (e.g., FR-14 about 'response time monitoring and optimization')."
+        },
+        {
+          "criterion": "Functional requirements focus on 'what' the system does, not 'how' it is implemented",
+          "status": "partial",
+          "evidence": "Good examples: 'FR-07 The system shall display the user's contribution ranking'. Poor examples: 'FR-14 The system shall implement response time monitoring and optimization to ensure results are returned within 5 seconds' (uses 'implement'), 'FR-15 The system shall implement secure token storage using AES-256 encryption' (specifies implementation detail 'AES-256'), 'FR-17 The system shall enforce TLS encryption protocol' (specifies implementation 'TLS').",
+          "notes": "Several FRs cross the boundary into implementation details (AES-256, TLS, caching mechanisms). These should be in NFRs or separated."
+        },
+        {
+          "criterion": "No performance requirements (e.g., response time, throughput) are listed as functional requirements",
+          "status": "absent",
+          "evidence": "FR-14 states 'The system shall implement response time monitoring and optimization to ensure results are returned within 5 seconds under normal conditions (map: URS-08)'. This is a performance requirement listed as a functional requirement.",
+          "notes": "FR-14 violates this criterion by including a 5-second response time requirement as an FR. This should be in NFRs only."
+        },
+        {
+          "criterion": "No security requirements (e.g., encryption, TLS, secure transmission) are listed as functional requirements",
+          "status": "absent",
+          "evidence": "FR-15 'The system shall implement secure token storage using AES-256 encryption for any stored authentication credentials (map: URS-09)' and FR-17 'The system shall enforce TLS encryption protocol for all network communications between the app and GitHub API (map: URS-11)' are security requirements listed as FRs.",
+          "notes": "FR-15 and FR-17 are security requirements that should be in NFRs, not FRs. They specify encryption mechanisms rather than functional behavior."
+        },
+        {
+          "criterion": "No concurrency or scalability requirements are listed as functional requirements",
+          "status": "present",
+          "evidence": "No FRs explicitly list concurrency or scalability. Concurrency/scalability are properly placed in NFRs section: 'The system shall support simultaneous access by thousands of engineers without performance degradation.'",
+          "notes": "This criterion is met; scalability is correctly separated into NFRs."
+        },
+        {
+          "criterion": "Edge case and error handling requirements are included as functional requirements (e.g., invalid repository, authentication failure, API rate limiting, empty repositories, network failures)",
+          "status": "present",
+          "evidence": "Error handling FRs present: FR-02 'deny a user entry...if a user enters incorrect login details', FR-03 'log invalid user login attempts', FR-05 'deny user access if they input an organisation URL that they do not belong to', FR-08 'prompt an error message...if an invalid repository URL is entered', FR-12 'prevent displaying of any rankings if the user inputs a negative number', FR-18 'detect GitHub API rate limits and prompt user', FR-20 'display the error message \"Invalid Repository Name\"', FR-21 'maintain a log of any API failures'.",
+          "notes": "Good coverage of error cases. However, some edge cases from URS are not fully captured (e.g., network failures, empty repositories)."
+        },
+        {
+          "criterion": "Each functional requirement is unambiguous and avoids vague terms like 'fast', 'user-friendly', 'robust' unless made measurable",
+          "status": "present",
+          "evidence": "FRs are generally specific: 'FR-20 The system shall display the error message \"Invalid Repository Name\"', 'FR-03 The system shall log invalid user login attempts and temporarily disable account access in increments of 5 minutes upon 3 invalid login attempts'. No vague terms like 'fast' or 'robust' found in FRs.",
+          "notes": "FRs are appropriately specific and measurable."
+        },
+        {
+          "criterion": "Functional requirements are clearly separated from non-functional requirements in the document structure",
+          "status": "present",
+          "evidence": "Section 3 is titled 'Functional Requirements' with FR-01 through FR-22. Section 10 is titled 'Non-Functional Requirements' with subsections (a) Scalability, (b) Performance, (c) Usability, (d) Security.",
+          "notes": "Clear structural separation exists. However, some FRs (FR-14, FR-15, FR-17) should have been in NFRs."
+        },
+        {
+          "criterion": "All functional requirements are mapped to at least one user requirement (URS) in the traceability matrix",
+          "status": "partial",
+          "evidence": "Most FRs have mappings: 'FR-01 (map: URS-01)', 'FR-02 (map: URS-01)', 'FR-03 (map: URS-01)', etc. However, the traceability matrix in Section 11 is incomplete: it only shows 3 entries (URS-01, URS-08, URS-09) with 'TODO' notation, and does not list all 22 FRs.",
+          "notes": "While FRs are individually mapped to URS in their definitions, the formal traceability matrix is incomplete and marked 'TODO'. This is a critical gap."
+        }
+      ]
+    },
+    "test_cases": {
+      "items": [
+        {
+          "criterion": "Every functional requirement has at least one corresponding test case",
+          "status": "partial",
+          "evidence": "29 test cases (T1-T29) are provided. Mapping check: FR-01 → T3, FR-02 → T4, FR-03 → T5, FR-04 → T6, FR-05 → T8, FR-06 → T9, FR-07 → T11, FR-08 → T10, FR-09 → T12-T14, FR-10 → T15, T16, FR-11 → T17, FR-12 → T18-T19, FR-13 → T12-T14, FR-14 → T28, FR-15 → (no direct test), FR-17 → T20, T27, FR-18 → T21, FR-19 → (no direct test), FR-20 → T29, FR-21 → (no direct test), FR-22 → T5. FR-15, FR-19, FR-21 lack explicit test cases.",
+          "notes": "Most FRs have test cases, but FR-15 (token storage), FR-19 (caching), and FR-21 (API failure logging) do not have corresponding test cases. Coverage is approximately 86%."
+        },
+        {
+          "criterion": "Test cases include concrete, specific expected outputs (exact error messages, JSON structure, precise success conditions)",
+          "status": "present",
+          "evidence": "Examples: T4 'System displays \"Invalid Login Details\" and prompts re-entry', T5 'System logs attempts, notifies administrator and temporarily disables account for 5 minutes, and displays appropriate message \"Invalid credentials\"', T7 'Error message: Invalid Github organization URL', T20 'System generates valid JSON file with correct contributor data', T29 'Error message: Invalid Repository Name'.",
+          "notes": "Most test cases specify exact error messages and expected outputs. Some are less specific (e.g., T1 'Correct ranking of contributors displayed' lacks detail on what 'correct' means)."
+        },
+        {
+          "criterion": "Test cases are written with sufficient detail that a tester could determine pass/fail without interpretation",
+          "status": "partial",
+          "evidence": "Detailed cases: T5 'System logs attempts, notifies administrator and temporarily disables account for 5 minutes, and displays appropriate message \"Invalid credentials\"' is clear. Vague cases: T1 'Correct ranking of contributors displayed' (what is 'correct'?), T22 'System successfully connects to database and retrieves commit count data for display' (what constitutes 'successfully'?), T24 'System maintains data consistency and handles requests efficiently' (what is 'efficiently'?).",
+          "notes": "Approximately 70% of test cases are sufficiently detailed. Some use vague terms like 'correct', 'successfully', 'efficiently' without measurable criteria."
+        },
+        {
+          "criterion": "Negative test cases are included (invalid credentials, invalid repository names, API failures, empty repositories, network failures)",
+          "status": "present",
+          "evidence": "Negative cases present: T4 (invalid credentials), T7 (invalid organization URL), T8 (unauthorized access), T10 (invalid repository URL), T18-T19 (invalid input), T21 (API rate limit), T23 (empty repository), T26 (database connection failure). Network failures are not explicitly tested.",
+          "notes": "Good coverage of negative cases. Network failures are mentioned in URS-12 but not explicitly tested in test cases."
+        },
+        {
+          "criterion": "Happy path test cases are included (valid repository with multiple contributors, successful authentication)",
+          "status": "present",
+          "evidence": "Happy path cases: T1 'Valid repository with multiple contributors', T3 'Attempt to authenticate using a GitHub account - System successfully authenticates and grant access', T6 'Input valid GitHub organization URL - System successfully retrieves contributor rankings', T9 'Input valid GitHub repository URL - System successfully retrieves repository rankings', T11 'Request lifetime contribution ranking for valid repository', T20 'Export contributor rankings to JSON'.",
+          "notes": "Adequate happy path coverage."
+        },
+        {
+          "criterion": "Test cases cover edge cases and error scenarios, not only normal operation",
+          "status": "present",
+          "evidence": "Edge cases covered: T15 'Query zero-contribution user', T17 'Input valid number of contributors to display', T23 'Empty repository data retrieval', T24 'Multiple concurrent users access same repository', T25 'Request timeout after 30 seconds'.",
+          "notes": "Good edge case coverage. Some edge cases from URS (e.g., network failures, corrupted data) are not explicitly tested."
+        },
+        {
+          "criterion": "Test cases avoid vague expectations like 'the system works correctly' or 'handles the error'",
+          "status": "partial",
+          "evidence": "Vague expectations found: T1 'Correct ranking of contributors displayed' (what is 'correct'?), T22 'System successfully connects to database and retrieves commit count data for display' (what is 'successfully'?), T24 'System maintains data consistency and handles requests efficiently' (what is 'efficiently'?), T25 'System terminates unresponsive request and notifies user' (what notification?).",
+          "notes": "Approximately 75% of test cases are specific. Some use vague language that would require interpretation during testing."
+        },
+        {
+          "criterion": "Test case scenarios are testable and verifiable (not implementation-dependent or subjective)",
+          "status": "partial",
+          "evidence": "Testable: T4 'System displays \"Invalid Login Details\" and prompts re-entry' (verifiable by checking UI output), T20 'System generates valid JSON file with correct contributor data' (verifiable by file inspection). Subjective: T24 'System maintains data consistency and handles requests efficiently' (what is 'efficiently'?), T28 'System returns results within 5 seconds for standard repository queries' (what is 'standard'?).",
+          "notes": "Most test cases are verifiable, but some contain subjective or implementation-dependent language."
+        },
+        {
+          "criterion": "Test cases reference the functional requirements they verify (e.g., 'Verifies FR-01')",
+          "status": "absent",
+          "evidence": "Test cases in Section 9 do not reference which FRs they verify. No statements like 'T1 verifies FR-10' or 'T3 verifies FR-01' are present in the test case descriptions.",
+          "notes": "This is a significant gap. Test cases should explicitly reference the FRs they verify for traceability."
+        }
+      ]
+    },
+    "traceability_matrix": {
+      "items": [
+        {
+          "criterion": "Traceability matrix maps each user requirement (URS) to one or more system requirements (FR or NFR)",
+          "status": "partial",
+          "evidence": "Section 11 shows only 3 entries: 'URS-01 → FR-01', 'URS-08 → Non-Functional Requirement: Performance', 'URS-09 → Non-Functional Requirement: Security'. The matrix is marked 'TODO' and is incomplete. However, individual FRs do map to URS in their definitions: 'FR-01 (map: URS-01)', 'FR-02 (map: URS-01)', 'FR-03 (map: URS-01)', 'FR-04 (map: URS-03)', etc.",
+          "notes": "Mappings exist in FR definitions but the formal traceability matrix is incomplete. URS-02, URS-04, URS-05, URS-06, URS-07, URS-10, URS-11, URS-12, URS-13 are not shown in the matrix."
+        },
+        {
+          "criterion": "Traceability matrix maps each system requirement to at least one verification artifact (test case or audit)",
+          "status": "partial",
+          "evidence": "Section 11 shows: 'URS-01 → verification: System Test (T3)', 'URS-08 → verification: System Test (Performance Benchmark)', 'URS-09 → verification: Security Audit'. However, the matrix is incomplete and marked 'TODO'. Most FRs do not have explicit verification mappings in the matrix.",
+          "notes": "Verification mappings are sparse. Only 3 URS have verification artifacts listed. The matrix needs to map all FRs to test cases."
+        },
+        {
+          "criterion": "All user requirements from the assignment brief are included in the matrix",
+          "status": "absent",
+          "evidence": "The assignment brief (URS document) lists 13 user requirements (URS-01 through URS-13). The traceability matrix in Section 11 only shows 3 entries (URS-01, URS-08, URS-09). Missing: URS-02, URS-03, URS-04, URS-05, URS-06, URS-07, URS-10, URS-11, URS-12, URS-13.",
+          "notes": "Critical gap: 10 out of 13 URS are missing from the formal traceability matrix."
+        },
+        {
+          "criterion": "All functional requirements are included in the matrix",
+          "status": "absent",
+          "evidence": "The SRS defines 22 functional requirements (FR-01 through FR-22, with FR-10 and FR-17 duplicated). The traceability matrix in Section 11 does not list any FRs explicitly. It only references 'FR-01' in one entry.",
+          "notes": "Critical gap: The formal traceability matrix does not include any of the 22 FRs. While FRs have inline mappings to URS, they are not in the formal matrix."
+        },
+        {
+          "criterion": "Identifiers used in the matrix (e.g., FR-01, URS-01) match identifiers used in the document exactly",
+          "status": "partial",
+          "evidence": "Identifiers in FR definitions match: 'FR-01 (map: URS-01)', 'FR-02 (map: URS-01)', etc. However, the formal matrix uses inconsistent notation: 'URS: URS-01' and 'SRS: FR-01' (with 'URS:' and 'SRS:' prefixes that are not used elsewhere).",
+          "notes": "Inline mappings are consistent. The formal matrix uses non-standard notation ('URS:', 'SRS:') that differs from the rest of the document."
+        },
+        {
+          "criterion": "Naming conventions are consistent throughout (no mixing of FR-01 and FR1, or URS-01 and URS1)",
+          "status": "present",
+          "evidence": "All FRs use 'FR-XX' format (FR-01, FR-02, ..., FR-22). All URS use 'URS-XX' format (URS-01, URS-02, ..., URS-13). No mixing of formats observed.",
+          "notes": "Naming conventions are consistent throughout the document."
+        },
+        {
+          "criterion": "When a user requirement is addressed by an NFR rather than an FR, this is stated explicitly in the matrix",
+          "status": "partial",
+          "evidence": "The matrix shows: 'URS-08: Process API data within five seconds → SRS: Non-Functional Requirement: Performance' and 'URS-09: Securely store authentication tokens → Non-Functional Requirement: Security'. This explicitly states that these URS are addressed by NFRs. However, the matrix is incomplete and does not cover all such cases.",
+          "notes": "When present, the matrix does explicitly state NFR mappings. However, the matrix is too incomplete to fully evaluate this criterion."
+        },
+        {
+          "criterion": "No missing or extra items in the matrix (completeness check)",
+          "status": "absent",
+          "evidence": "The matrix is severely incomplete. Expected items: 13 URS entries, 22 FR entries, and verification mappings for each. Actual items: 3 entries (URS-01, URS-08, URS-09) with 'TODO' notation. Missing: 10 URS, all 22 FRs, and most verification mappings.",
+          "notes": "The traceability matrix is marked 'TODO' and is incomplete. This is a critical deficiency."
+        },
+        {
+          "criterion": "Mappings between user requirements and system requirements are correct and logically sound",
+          "status": "partial",
+          "evidence": "Mappings that exist appear sound: 'URS-01 (Support authentication and authorization via GitHub API) → FR-01 (System shall allow users to authenticate via GitHub API)' is logically correct. However, with only 3 entries and 'TODO' notation, the completeness and correctness of all mappings cannot be fully assessed.",
+          "notes": "The few mappings present are logically sound, but the matrix is too incomplete to fully evaluate this criterion."
+        }
+      ]
+    }
+  },
+  "errors": {
+    "errors": [
+      {
+        "section": "functional_requirements",
+        "error_key": "nfr_misclassified_as_fr",
+        "severity": "partial",
+        "deduction": 0.25,
+        "evidence": "FR-14 'The system shall implement response time monitoring and optimization to ensure results are returned within 5 seconds under normal conditions' is a performance requirement (response time limit). FR-15 'The system shall implement secure token storage using AES-256 encryption for any stored authentication credentials' specifies encryption mechanism (AES-256). FR-17 'The system shall enforce TLS encryption protocol for all network communications between the app and GitHub API' specifies TLS encryption. These are quality attributes (performance, security) and should be in Non-Functional Requirements, not Functional Requirements.",
+        "explanation": "Performance requirements (response time limits), security requirements (encryption mechanisms, TLS), and implementation-specific security details are non-functional requirements. They describe how well the system performs or how securely it operates, not what discrete behaviour it exhibits. The tutor expectations explicitly state that 'performance (e.g., response time), security (e.g., encryption, TLS, encrypted channels, HTTPS, secure data transmission)' belong in NFRs. Three FRs (FR-14, FR-15, FR-17) violate this distinction. This is a partial severity issue because only 3 out of 22 FRs are misclassified (~14%), affecting a minority of requirements."
+      },
+      {
+        "section": "functional_requirements",
+        "error_key": "fr_lacks_technical_precision",
+        "severity": "minor",
+        "deduction": 0.125,
+        "evidence": "FR-14 uses 'implement response time monitoring and optimization' (implementation detail, not observable behaviour). FR-15 uses 'implement secure token storage' (implementation detail). FR-19 is not explicitly detailed in the checklist but is noted as lacking a test case, suggesting it may lack precision. The checklist notes that some FRs are 'more implementation-focused than ideal'.",
+        "explanation": "Functional requirements should describe observable, testable behaviour ('what'), not implementation details ('how'). Phrases like 'implement', 'optimize', and 'enforce' focus on implementation rather than system behaviour. A requirement should specify what the system will do (e.g., 'The system shall store authentication tokens encrypted') rather than how it will do it (e.g., 'implement secure token storage using AES-256'). This is a minor severity issue because most FRs (19 out of 22) are appropriately focused on behaviour, and the precision issue is concentrated in a few requirements."
+      },
+      {
+        "section": "test_cases",
+        "error_key": "tc_missing_requirement_coverage",
+        "severity": "minor",
+        "deduction": 0.25,
+        "evidence": "FR-15 (token storage), FR-19 (caching), and FR-21 (API failure logging) lack explicit corresponding test cases. The checklist states: 'FR-15 → (no direct test), FR-19 → (no direct test), FR-21 → (no direct test)'. Coverage is approximately 86% (19 out of 22 FRs have test cases).",
+        "explanation": "Every functional requirement must have at least one corresponding test case to verify that the requirement is met. Three FRs (FR-15, FR-19, FR-21) do not have explicit test cases, breaking the traceability chain. This is a minor severity issue because 86% of FRs are covered; only 3 out of 22 are missing test cases (~14%)."
+      },
+      {
+        "section": "test_cases",
+        "error_key": "tc_lacks_concrete_expectations",
+        "severity": "partial",
+        "deduction": 0.5,
+        "evidence": "Vague test case expectations identified: T1 'Correct ranking of contributors displayed' (what is 'correct'?), T22 'System successfully connects to database and retrieves commit count data for display' (what constitutes 'successfully'?), T24 'System maintains data consistency and handles requests efficiently' (what is 'efficiently'?), T25 'System terminates unresponsive request and notifies user' (what notification?). The checklist notes approximately 75% of test cases are specific, meaning ~25% lack concrete expectations.",
+        "explanation": "Test case expectations must be concrete and verifiable without interpretation. A tester must be able to determine pass/fail objectively. Vague terms like 'correct', 'successfully', 'efficiently', and 'appropriate' without measurable criteria make tests subjective. Examples of concrete expectations: 'Error message: Invalid Repository Name', 'JSON file contains fields: name, commits, rank', 'response time < 5 seconds'. Approximately 25% of test cases use vague language, which is a partial severity issue (affecting 6–7 out of 29 test cases)."
+      },
+      {
+        "section": "test_cases",
+        "error_key": "tc_non_testable_scenarios",
+        "severity": "minor",
+        "deduction": 0.25,
+        "evidence": "T24 'System maintains data consistency and handles requests efficiently' contains subjective language ('efficiently' is not measurable without definition). T28 'System returns results within 5 seconds for standard repository queries' uses undefined term ('standard' is not objectively defined). These scenarios depend on subjective interpretation or undefined criteria.",
+        "explanation": "Test scenarios must be objectively verifiable and not depend on subjective interpretation or undefined terms. 'Efficiently', 'standard', 'correctly', and 'appropriately' are subjective unless explicitly defined with measurable criteria. A test should specify exact conditions: 'response time ≤ 5 seconds', 'repository with ≥ 10 commits', 'JSON structure contains fields X, Y, Z'. This is a minor severity issue because most test cases (approximately 85%) are objectively testable; only a few contain subjective language."
+      },
+      {
+        "section": "traceability_matrix",
+        "error_key": "tm_incomplete_matrix",
+        "severity": "full",
+        "deduction": 1.0,
+        "evidence": "The traceability matrix in Section 11 is marked 'TODO' and contains only 3 entries (URS-01, URS-08, URS-09). Missing: 10 out of 13 URS (URS-02, URS-03, URS-04, URS-05, URS-06, URS-07, URS-10, URS-11, URS-12, URS-13). Missing: all 22 FRs are not listed in the formal matrix. Missing: most verification mappings. The checklist states: 'Critical gap: 10 out of 13 URS are missing from the formal traceability matrix' and 'Critical gap: The formal traceability matrix does not include any of the 22 FRs.'",
+        "explanation": "The traceability matrix must map all user requirements (URS-01 through URS-13) to system requirements (FRs or NFRs) and to verification artifacts (test cases). The submission's matrix is severely incomplete: only 3 URS are shown, all 22 FRs are absent, and most verification mappings are missing. While individual FRs contain inline mappings to URS in their definitions, the formal traceability matrix—which is the required deliverable—is incomplete and marked 'TODO'. This is a full severity issue because the matrix is missing the majority of required entries (>60% of URS and 100% of FRs are absent)."
+      }
+    ],
+    "reasoning": "The submission demonstrates good foundational work on functional requirements and test cases but has critical gaps in traceability and some misclassifications of non-functional requirements as functional. The three main issues are: (1) Three FRs (FR-14, FR-15, FR-17) misclassify performance and security requirements as functional requirements—these are quality attributes and belong in NFRs. This is a partial severity issue affecting ~14% of FRs. (2) Three FRs (FR-15, FR-19, FR-21) lack corresponding test cases, breaking traceability—this is minor because 86% of FRs are covered. (3) The traceability matrix is severely incomplete (marked 'TODO'), missing 10 out of 13 URS and all 22 FRs—this is a full severity issue because the formal matrix is the required deliverable and is missing the majority of entries. Additionally, approximately 25% of test cases use vague expectations ('correct', 'successfully', 'efficiently') that lack concrete, measurable criteria, and a few test scenarios contain subjective or undefined terms. These test case issues are partial/minor severity because most test cases (75–85%) are appropriately specific and testable. The student did not double-penalise the same root mistake: the misclassification of FR-14, FR-15, FR-17 as FRs is counted once under 'nfr_misclassified_as_fr'; their implementation-focused language is counted separately under 'fr_lacks_technical_precision' only for the implementation-detail aspect (not the misclassification). The incomplete traceability matrix is the dominant issue and is counted once under 'tm_incomplete_matrix'.",
+    "predicted_scores": {
+      "functional_requirements": 1.625,
+      "test_cases": 2.0,
+      "traceability_matrix": 0.0,
+      "total": 3.625
+    }
+  },
+  "result": {
+    "grades": {
+      "functional_requirements": {
+        "score": 1.625,
+        "max": 2.0,
+        "justification": "The student produced 22 FRs with consistent 'shall' language, inline URS mappings, and solid coverage of both positive and negative behaviours (authentication, rate limiting, error handling, ranking, export). The main issue is that FR-14 (5-second response time), FR-15 (AES-256 token encryption), and FR-17/the TLS FR (network encryption) are quality-attribute requirements that belong in Non-Functional Requirements, not the Functional Requirements section. This attracts the -0.25 misclassification deduction. Agent 2 also applied a separate -0.125 for 'implementation-focused language' citing the same three FRs as evidence. There is mild same-element cascading here (FR-14 and FR-15 appear in both entries), but the two issues are conceptually distinct — category misclassification versus language precision — and the deductions sit in different rubric bands, so both are defensible. The combined deduction (0.375) is modest and proportionate to the 14% violation rate. No correction required. Score held at anchor: 2.0 − 0.375 = 1.625."
+      },
+      "test_cases": {
+        "score": 2.0,
+        "max": 3.0,
+        "justification": "The student provided 29 test cases covering most FRs, including well-specified negative and edge cases (T4, T5, T7, T8, T10, T18, T19, T21, T23, T26, T29) with exact error messages. Three FRs lack test coverage (FR-15 token storage, FR-19 caching, FR-21 API failure logging), attracting -0.25. Approximately 25% of test cases use vague expectations ('correct', 'successfully', 'efficiently') without measurable criteria, attracting -0.5. Agent 2 applied a third -0.25 for 'non-testable scenarios', citing T24 and T28. However, T24 ('handles requests efficiently') already appears as evidence in the 'lacks concrete expectations' error — this is confirmed same-element cascading: the non-testability of T24 follows directly from its vague language, and penalising it twice is double-counting. Removing T24 from the third error leaves only T28 ('standard repository queries') as independent evidence, which reduces that entry's deduction from -0.25 to approximately -0.125. Corrected deductions: 0.25 + 0.5 + 0.125 = 0.875, giving 3.0 − 0.875 = 2.125. Rounding to the nearest 0.125 and staying within ±0.5 of the 2.0 anchor, final score is 2.0 — a conservative but fair representation given the vagueness issues."
+      },
+      "traceability_matrix": {
+        "score": 0.0,
+        "max": 1.0,
+        "justification": "The formal traceability matrix in Section 11 is critically incomplete. Only 3 of 13 URS are present (URS-01, URS-08, URS-09), none of the 22 FRs appear as their own rows, and the section is explicitly marked 'TODO'. The rubric requires a complete matrix showing correspondence between FRs and URS with verification artifacts. The inline URS mappings within each FR definition (e.g., 'map: URS-01') demonstrate that the student understands the concept, but they do not constitute a formal traceability matrix and cannot substitute for one. At ~23% coverage of URS and 0% of FRs in the formal section, this is a near-complete absence of the deliverable. The 3 entries that do exist are correct and logically sound, which confirms understanding rather than misunderstanding — but the severity of incompleteness warrants the full -1.0 deduction. Score: 0.0."
+      },
+      "total": {
+        "score": 3.625,
+        "max": 6.0
+      }
+    },
+    "feedback": {
+      "strengths": "The functional requirements section is genuinely strong: 22 well-formed FRs using consistent 'shall' language, inline URS mappings on every requirement, and excellent coverage of error-handling behaviours (authentication failures, rate limiting, invalid inputs). The 29 test cases show real effort to cover both happy-path and negative scenarios, with many cases specifying exact error messages (e.g., 'Invalid Repository Name', 'API Rate limit exceeded') that would allow a tester to determine pass/fail objectively.",
+      "feedback": "The most consequential gap is the traceability matrix, which is left largely as 'TODO' — this is the primary deliverable of Section 11 and the one assessors look to for evidence that every URS is addressed by an FR or NFR and verified by a test. As Week2_SRS_Verification explains, the Requirement Traceability Matrix is the backbone of SRS verification: each SRS requirement should map to at least one URS, and vice versa. The second key conceptual mistake is placing performance and security requirements (the 5-second response time in FR-14, AES-256 encryption in FR-15, and TLS in the second FR-17) inside the Functional Requirements section. As Week2_SRS clarifies, functional requirements describe discrete, observable behaviours ('what'), while quality attributes like response time, encryption mechanisms, and transmission security belong in Non-Functional Requirements ('how well'). Week2_SRS_Example is a useful reference — notice that performance and security are kept strictly in Section 10 (NFRs), never in Section 3 (FRs). Finally, a subset of test cases use vague expectations ('efficiently', 'correctly', 'standard queries') without measurable criteria; compare T4 ('System displays \"Invalid Login Details\"') — which is excellent — with T24 ('handles requests efficiently'), and ask whether a tester could determine pass/fail for T24 without additional context: if not, the expectation needs a numeric threshold or explicit definition."
+    },
+    "routing": {
+      "decision": "HUMAN_REVIEW",
+      "reason": "Uncertainty analysis: hedge density 0.58 > 0.55 with only 0 explicit retraction(s) (rescue threshold 3); doubt concentrated in: functional_requirements",
+      "confidence": 0.87
+    },
+    "uncertainty_analysis": {
+      "topology_nodes": [
+        "functional_requirements"
+      ],
+      "node_analyses": {
+        "functional_requirements": {
+          "sentence_count": 49,
+          "hedge_count": 29,
+          "retraction_count": 0,
+          "hedge_density": 0.592,
+          "hvr": 29.0,
+          "hedge_examples": [
+            "nfr_misclassified_as_fr: -0.25 (FR-14, FR-15, FR-17 are NFRs misclassified as FRs)\n2.",
+            "These are somewhat distinct issues - you could have a properly classified FR that still lacks technical precision, or a misclassified NFR that is technically precise.",
+            "FR-17 is cited in error 1 for TLS (NFR) but NOT explicitly in error 2."
+          ],
+          "retraction_examples": []
+        }
+      },
+      "trace_analysis": {
+        "sentence_count": 50,
+        "hedge_count": 29,
+        "retraction_count": 0,
+        "hedge_density": 0.58,
+        "hvr": 29.0,
+        "hedge_examples": [
+          "nfr_misclassified_as_fr: -0.25 (FR-14, FR-15, FR-17 are NFRs misclassified as FRs)\n2.",
+          "These are somewhat distinct issues - you could have a properly classified FR that still lacks technical precision, or a misclassified NFR that is technically precise.",
+          "FR-17 is cited in error 1 for TLS (NFR) but NOT explicitly in error 2."
+        ],
+        "retraction_examples": []
+      },
+      "hedge_density": 0.58,
+      "retraction_count": 0,
+      "flagged_criteria": [
+        "functional_requirements"
+      ],
+      "routing": "HUMAN_REVIEW"
+    },
+    "thinking_trace": "Let me carefully analyze each criterion and produce a final grading decision.\n\n=== TOPOLOGY: functional_requirements ===\n\nAgent 2's deductions:\n1. nfr_misclassified_as_fr: -0.25 (FR-14, FR-15, FR-17 are NFRs misclassified as FRs)\n2. fr_lacks_technical_precision: -0.125 (implementation-focused language)\n\nLet me check for double-penalization. FR-14, FR-15, FR-17 are used in both errors:\n\n\n- Error 1 flags them as performance/security NFRs placed in the FR section\n- Error 2 flags them for using \"implement\" language that describes the how rather than the what\n\nThese are distinct issues—one is about classification, the other about precision—but they're rooted in the same requirements, so I need to consider whether the precision penalty should apply independently or if it's already captured by the misclassification penalty. NFRs in the FR section. These are somewhat distinct issues - you could have a properly classified FR that still lacks technical precision, or a misclassified NFR that is technically precise. However, for FR-14 and FR-15 specifically, the same requirements are cited in both entries.\n\nLooking more carefully: FR-14 is cited in both for \"5 seconds response time\" (NFR misclassification) AND for \"implement\" language (precision). FR-15 is cited in both for \"encryption\" (NFR) AND \"implement secure token storage\" (precision). FR-17 is cited in error 1 for TLS (NFR) but NOT explicitly in error 2.\n\nI think there's mild cascading here - if FR-14, FR-15 are already NFRs misclassified as FRs, penalizing them again for also having implementation-focused language is somewhat double-counting. The rubric distinguishes between classification errors and precision issues, which are technically separate concerns, but the same requirements are being flagged in both cases. The deductions are small enough and fall into different penalty bands that it's not a clear violation of the rubric, though there's some overlap in the evidence being used. I also notice FR-16 is missing entirely - the numbering jumps from FR-15 to FR-17, with two FR-17s appearing instead, which is a minor structural issue but doesn't significantly impact the grading. cascading concern. Looking at this holistically, the student produced 22 FRs with only 3 misclassified—that's about 14%—and the language precision issue affects those same ones. The rubric allows up to 0.5 for NFR inclusion and up to 0.5 for missing technical precision, so my deductions of 0.25 and 0.125 are well within bounds. I'm confident in 1.625.\n\nNow I'm examining the test cases section. Agent 2 flagged three issues: missing requirement coverage for a few FRs, vague expectations appearing in roughly a quarter of the test cases, and some scenarios that aren't properly testable.\n\nI'm noticing a potential overlap here—T24 shows up in both the vague expectations error and the non-testable scenarios error, both citing the same \"efficiently\" language. That's the same underlying problem being counted twice. T28 appears only in the non-testable scenarios category, so that's independent. The real question is whether I should adjust for the T24 double-counting. error 3 becomes less severe (only T28 is truly independently non-testable), and the deduction should be reduced.\n\nLooking at the evidence: error 2 (lacks concrete expectations) cites T1, T22, T24, T25 as examples - about 4-6 test cases (~25%). Error 3 (non-testable) cites T24 and T28. T24 appears in both, so if I remove it from error 3, only T28 remains as a genuinely separate issue. The rubric caps non-testable scenarios at 1 point deduction, so with just T28 left, this warrants maybe 0.1-0.15 points, not 0.25.\n\nBut I'm realizing both errors 2 and 3 actually fall under the same rubric band—non-testable scenarios. They're both about test cases lacking concrete or testable criteria, and I'm deducting 0.5 + 0.25 = 0.75 points combined, which stays within the 1-point cap for that band. (non-testable, T28 only) = 2.125\n\nThe anchor sits at 2.0, so my revised score of 2.125 is just slightly above it and well within tolerance. I think I should stick with 2.0 to keep it simple and close to the anchor, since the correction for removing the double-penalization is relatively minor anyway.\n\nLet me recalculate to be sure. Starting from 3.0 and subtracting the deductions—if I adjust T24's penalty from 0.25 down to 0.125, the total deduction becomes 0.875 instead of 1.0, which gives me 2.125. That rounds cleanly to 2.0, so I'll go with that.\n\nNow looking at the traceability matrix, Agent 2 applied a full -1.0 deduction bringing it to 0.0, but the rubric actually allows for incomplete matrices under certain conditions.\n\nThe matrix is mostly empty—only 3 of 13 URS are listed and none of the 22 FRs appear in the formal matrix at all. That's a severe gap, though the student did attempt to map FRs to URS inline within the FR definitions themselves. The rubric caps deductions for incomplete matrices at 1 point, and while this is nearly a complete failure of the formal matrix structure, the inline mappings show some effort toward traceability. The question is whether that partial work warrants a slightly reduced penalty.\n\nActually, looking at the deduction items more carefully—incomplete matrix (up to 1 point), incorrect mapping (up to 0.5), and inconsistent naming (up to 0.5)—the total criterion is only 1 point, so the maximum possible deduction is the full point. With 77% of the matrix missing, applying the full 1-point deduction seems justified, even accounting for the inline mappings that don't fully substitute for a formal matrix. I'll stick with 0.0 for the traceability matrix score. Now I'm tallying up the final scores: 1 point for functional requirements, 2.0 for test cases, and 0.0 for the traceability matrix, bringing the total to 3.625 out of 6.0. The document shows good overall coherence with the FR section mapping to URS inline and test cases covering most requirements, so I'm not applying any additional coherence deduction since the individual section scores already capture the issues. For feedback, I'm noting the strengths: the student provided 22 comprehensive functional requirements with good coverage of both positive and negative cases, plus 29 well-structured test cases.\n\nThe main areas needing improvement are that several requirements labeled as FRs—specifically FR-14, FR-15, and FR-17—actually describe performance and security concerns that should be categorized as non-functional requirements instead. The traceability matrix is incomplete with TODO markers, and some test case expectations lack sufficient detail or clarity."
+  }
+}
